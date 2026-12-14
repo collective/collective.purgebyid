@@ -14,6 +14,69 @@ requires = ["setuptools>=68.2,<82", "wheel"]
 #  """
 ##
 
+# START-MARKER-MANUAL-CONFIG
+# Anything from here until END-MARKER-MANUAL-CONFIG
+# will be kept by plone.meta
+
+[project]
+name = "collective.purgebyid"
+version = "2.0.1.dev0"
+description = "p.a.caching add-on for a better purging policy"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.0",
+    "Framework :: Plone :: 6.1",
+    "Framework :: Plone :: 6.2",
+    "Framework :: Plone :: 6.3",
+    "Framework :: Plone :: Addon",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.9",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+license = "GPL-2.0-only"
+dynamic = ["readme"]
+requires-python = ">=3.9"
+authors = [
+    {name = "Mauro Amico",email = "mauro.amico@gmail.com"},
+]
+dependencies = [
+    "Zope",
+    "plone.resource",
+    "plone.transformchain",
+    "plone.uuid",
+    "z3c.caching",
+]
+keywords = ["plone", "caching"]
+
+[project.entry-points."plone.autoinclude.plugin"]
+target = "plone"
+
+[project.optional-dependencies]
+test = [
+    "plone.api",
+    "plone.app.contenttypes",
+    "plone.app.testing",
+    "plone.namedfile",
+    "plone.testing",
+]
+
+[project.urls]
+Source = "https://github.com/collective/collective.purgebyid"
+Issues = "https://github.com/collective/collective.purgebyid/issues"
+Changelog = "https://github.com/collective/collective.purgebyid/blob/master/CHANGES.rst"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst"]}
+# END-MARKER-MANUAL-CONFIG
+
 [tool.isort]
 profile = "plone"
 
